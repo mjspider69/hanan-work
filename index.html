@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Gumming4U</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#000;font-family:"Playfair Display",serif;overflow-x:hidden;}
+
+/* BACKGROUND */
+#bg-network{position:fixed;inset:0;z-index:1;pointer-events:none;}
+
+/* NAVBAR */
+header{position:fixed;top:0;left:0;width:100%;height:64px;background:#EFEBE0;z-index:10;}
+nav{max-width:1400px;height:100%;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between;}
+nav .brand{font-size:22px;color:#000;}
+nav ul{list-style:none;display:flex;gap:36px;}
+nav ul li{cursor:pointer;transition:transform .25s ease,opacity .25s ease;}
+nav ul:hover li{opacity:.4;}
+nav ul li:hover{opacity:1;transform:scale(1.15) translateY(-2px);}
+
+/* HERO */
+.hero{display:flex;align-items:center;justify-content:center;height:100vh;padding-top:64px;position:relative;z-index:2;}
+.hero img{width:420px;}
+
+/* ================= CLIENTS ================= */
+.clients{padding:140px 0 120px;position:relative;z-index:2;}
+.clients h2{text-align:center;font-size:48px;margin-bottom:90px;color:#fff;}
+.marquee{overflow:hidden;margin-bottom:60px;}
+.marquee-track{display:flex;width:max-content;}
+.client{display:flex;align-items:center;gap:18px;margin-right:90px;white-space:nowrap;}
+.client img{width:54px;height:54px;border-radius:50%;background:#fff;}
+.client span{font-size:34px;color:#fff;}
+.marquee-track.left{animation:scroll-left 60s linear infinite;}
+.marquee-track.right{animation:scroll-right 60s linear infinite;}
+@keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes scroll-right{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+
+/* ================= PORTFOLIO ================= */
+.portfolio{padding:160px 6% 180px;position:relative;z-index:2;}
+.portfolio-title{font-size:52px;color:#fff;margin-bottom:90px;opacity:0;transform:translateY(30px);transition:.25s;}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;}
+
+.portfolio-card{
+  background:#7a7873;
+  padding:28px;
+  border-radius:6px;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),
+             box-shadow .4s cubic-bezier(.22,1,.36,1);
+}
+.portfolio-card:hover{
+  transform:translateY(-14px);
+  box-shadow:0 28px 60px rgba(0,0,0,.45);
+}
+
+/* GLOW LINE — RESTORED */
+.portfolio-card h3{
+  position:relative;
+  color:#fff;
+  margin-bottom:26px;
+  padding-bottom:10px;
+}
+.portfolio-card h3::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:2px;
+  width:100%;
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,.85),
+    rgba(255,255,255,.85)
+  );
+  background-size:0% 100%;
+  background-repeat:no-repeat;
+  background-position:left center;
+  transition:
+    background-size .6s cubic-bezier(.22,1,.36,1),
+    background-position .6s cubic-bezier(.22,1,.36,1);
+}
+.portfolio-card:hover h3::after{
+  background-size:100% 100%;
+  background-position:right center;
+}
+
+.portfolio-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.portfolio.show .portfolio-title{opacity:1;transform:translateY(0);}
+
+/* ================= SERVICES ================= */
+.services{padding:160px 6% 180px;position:relative;z-index:2;}
+.services h2{text-align:center;font-size:48px;color:#fff;margin-bottom:100px;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;}
+
+.service-card{
+  background:#fff;
+  color:#000;
+  border-radius:24px;
+  padding:48px 40px;
+  transition:
+    transform .4s cubic-bezier(.22,1,.36,1),
+    box-shadow .4s cubic-bezier(.22,1,.36,1),
+    opacity .4s ease;
+}
+
+/* ONLY non-hovered siblings shrink */
+.services-grid:has(.service-card:hover) .service-card:not(:hover){
+  transform:scale(.75);
+  opacity:.35;
+}
+
+/* hovered service */
+.service-card:hover{
+  transform:translateY(-14px) scale(1.08);
+  box-shadow:0 28px 60px rgba(0,0,0,.35);
+  opacity:1;
+  z-index:5;
+}
+
+.service-tag{display:inline-block;padding:8px 18px;border-radius:999px;font-size:14px;border:1px solid #000;margin-bottom:32px;}
+.service-tag.dark{background:#222;color:#fff;border:none;}
+.service-tag.highlight{background:#222;border:none;}
+.service-card h3{font-size:26px;margin-bottom:20px;}
+.service-card p{font-size:16px;line-height:1.7;color:#333;}
+
+@media(max-width:1024px){
+  .portfolio-grid,.services-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg-network"></canvas>
+
+<header>
+<nav>
+<div class="brand">Gumming4U.com</div>
+<ul>
+<li>Home</li><li>About</li><li>Portfolio</li><li>Services</li><li>Contact Us</li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<img src="assests/g4u logo.png" alt="Gumming4U Logo">
+</section>
+
+<section class="clients">
+<h2>Our Clients</h2>
+
+<div class="marquee">
+<div class="marquee-track left">
+<div class="client"><img src="clients/zoom-farms.png"><span>Zoom Farms</span></div>
+<div class="client"><img src="clients/political-campaigns.png"><span>Political Campaigns</span></div>
+<div class="client"><img src="clients/rent-e-bikes.png"><span>Rent E Bikes</span></div>
+<div class="client"><img src="clients/brown-tree.png"><span>Brown Tree</span></div>
+<div class="client"><img src="clients/manifest.png"><span>Manifest</span></div>
+<div class="client"><img src="clients/just-tennis.png"><span>Just tennis</span></div>
+<div class="client"><img src="clients/azyrrah.png"><span>Azyrrah</span></div>
+<div class="client"><img src="clients/amin-cafe.png"><span>Amin Cafe</span></div>
+</div>
+</div>
+
+<div class="marquee">
+<div class="marquee-track right">
+<div class="client"><img src="clients/aaroham.png"><span>Aaroham</span></div>
+<div class="client"><img src="clients/velvique-realty.png"><span>Velvique Realty</span></div>
+<div class="client"><img src="clients/yoga-with-beena.png"><span>Yoga With Beena</span></div>
+<div class="client"><img src="clients/ship365.png"><span>Ship365</span></div>
+<div class="client"><img src="clients/trishaan-ceramics.png"><span>Trishaan Ceramics</span></div>
+<div class="client"><img src="clients/oxford-street.png"><span>Oxford Street</span></div>
+<div class="client"><img src="clients/omar-cafe.png"><span>Omar Cafe</span></div>
+</div>
+</div>
+</section>
+
+<section class="portfolio">
+<h2 class="portfolio-title">Portfolio</h2>
+<div class="portfolio-grid">
+<div class="portfolio-card"><h3>Photography</h3><img src="portfolio/photography.png"></div>
+<div class="portfolio-card"><h3>Graphic Designs</h3><img src="portfolio/graphic-designs.png"></div>
+<div class="portfolio-card"><h3>Social Media</h3><img src="portfolio/social-media.png"></div>
+<div class="portfolio-card"><h3>AD Shoots</h3><img src="portfolio/ad-shoots.png"></div>
+<div class="portfolio-card"><h3>Content Creation</h3><img src="portfolio/content-creation.png"></div>
+<div class="portfolio-card"><h3>Web Development</h3><img src="portfolio/web-development.png"></div>
+</div>
+</section>
+
+<section class="services">
+<h2>SERVICES</h2>
+<div class="services-grid">
+
+<div class="service-card">
+<span class="service-tag">MARKETING</span>
+<h3>Social Media & Email Marketing</h3>
+<p>Strategic digital communication to build engagement and nurture leads.</p>
+</div>
+
+<div class="service-card">
+<span class="service-tag dark">DEVELOPMENT</span>
+<h3>Web Development & Turnkey Projects</h3>
+<p>Custom websites and complete turnkey solutions delivered end-to-end.</p>
+</div>
+
+<div class="service-card">
+<span class="service-tag highlight">PRODUCTION</span>
+<h3>Content, Video & Shoots</h3>
+<p>Professional content creation, videography, photoshoots, and ad shoots.</p>
+</div>
+
+</div>
+</section>
+
+<script>
+const canvas=document.getElementById("bg-network");
+const ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();addEventListener("resize",resize);
+const nodes=[...Array(140)].map(()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6}));
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+nodes.forEach((n,i)=>{
+nodes.slice(i).forEach(m=>{
+const d=Math.hypot(n.x-m.x,n.y-m.y);
+if(d<160){
+ctx.strokeStyle=`rgba(255,255,255,${.35*(1-d/160)})`;
+ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+}
+});
+ctx.fillStyle="rgba(255,255,255,.6)";
+ctx.beginPath();ctx.arc(n.x,n.y,2,0,Math.PI*2);ctx.fill();
+n.x+=n.vx;n.y+=n.vy;
+if(n.x<0||n.x>canvas.width)n.vx*=-1;
+if(n.y<0||n.y>canvas.height)n.vy*=-1;
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+const portfolioSection=document.querySelector(".portfolio");
+new IntersectionObserver(e=>{
+e.forEach(x=>portfolioSection.classList.toggle("show",x.isIntersecting));
+},{threshold:.15}).observe(portfolioSection);
+</script>
+
+</body>
+</html>
